@@ -1,0 +1,103 @@
+# Shift Type
+# Define different types of shifts
+# 1. MORNING
+# 2. AFTERNOON
+# 3. NIGHT
+# 4. E_NIGHT (Extended Night)
+# 5. OTHER
+# 6. REST
+
+shift_requirements:
+  - weekday: 1
+    shift: [MORNING: 2, AFTERNOON: 1, NIGHT: 1, E_NIGHT: 1, OTHER: 0, REST: 2]
+  - weekday: 2
+    shift: [MORNING: 2, AFTERNOON: 1, NIGHT: 1, E_NIGHT: 1, OTHER: 1, REST: 1]
+  - weekday: 3
+    shift: [MORNING: 2, AFTERNOON: 1, NIGHT: 1, E_NIGHT: 1, OTHER: 0, REST: 2]
+  - weekday: 4
+    shift: [MORNING: 2, AFTERNOON: 1, NIGHT: 1, E_NIGHT: 1, OTHER: 0, REST: 1]
+  - weekday: 5
+    shift: [MORNING: 2, AFTERNOON: 1, NIGHT: 1, E_NIGHT: 1, OTHER: 1, REST: 1]
+  - weekday: 6
+    shift: [MORNING: 2, AFTERNOON: 0, NIGHT: 2, E_NIGHT: 0, OTHER: 0, REST: 3]
+  - weekday: 7
+    shift: [MORNING: 2, AFTERNOON: 0, NIGHT: 2, E_NIGHT: 0, OTHER: 0, REST: 3]
+
+# General Scoring Criteria
+clopen_penalty: -100
+clopen_e_penalty: -200
+rest_after_night: 100
+rest_after_night_e: 200
+
+# Staff Information and Constraints
+
+# Staff Information
+# 1. id
+# 2. name
+
+# Each staff member can have the following constraints:
+# 1. assign_shift: the given shift must assign to staff
+# 2. preferred_shift: only the following shift will be given to current staff
+# 3. max_rest_day: 
+# 4. max_assign_shift: the listed shift will be used to limited the maximum amount of specific shift that given to current staff
+# 5. weight_shift: using from -100 (don't want) to 100 (want).
+
+# Weekday
+# 1 = Monday, 2 = Tuesday, ... 7 = Sunday
+
+staff: 
+  - id: 5001
+    name: Alan
+    assign_shift: {1: , 2: , 3: , 4: , 5: REST, 6: REST, 7: }
+    preferred_shift: [NIGHT, E_NIGHT]
+    max_rest_days: 2
+    max_assign_shift: {E_NIGHT: 2}
+    weight_shift: {MORNING: -100, AFTERNOON: , NIGHT: , E_NIGHT: -50, OTHER: -100}
+    
+  - id: 5002
+    name: Berry
+    assign_shift: {1: , 2: , 3: , 4: , 5: , 6: , 7: }
+    preferred_shift: []
+    max_rest_days: 2
+    max_assign_shift: {}
+    weight_shift: {MORNING: , AFTERNOON: , NIGHT: , E_NIGHT: , OTHER: }
+
+  - id: 5003
+    name: Charlie
+    assign_shift: {1: , 2: , 3: , 4: , 5: , 6: , 7: }
+    preferred_shift: []
+    max_rest_days: 2
+    max_assign_shift: {}
+    weight_shift: {MORNING: , AFTERNOON: , NIGHT: , E_NIGHT: , OTHER: }
+
+  - id: 5004
+    name: Diana
+    assign_shift: {1: , 2: , 3: , 4: , 5: , 6: , 7: }
+    preferred_shift: []
+    max_rest_days: 2
+    max_assign_shift: {}
+    weight_shift: {MORNING: , AFTERNOON: , NIGHT: , E_NIGHT: , OTHER: }
+
+  - id: 5005
+    name: Edward
+    assign_shift: {1: , 2: , 3: , 4: , 5: , 6: , 7: }
+    preferred_shift: []
+    max_rest_days: 2
+    max_assign_shift: {}
+    weight_shift: {MORNING: , AFTERNOON: , NIGHT: , E_NIGHT: , OTHER: }
+
+  - id: 5006
+    name: Felix
+    assign_shift: {1: , 2: , 3: , 4: , 5: , 6: , 7: }
+    preferred_shift: []
+    max_rest_days: 2
+    max_assign_shift: {}
+    weight_shift: {MORNING: , AFTERNOON: , NIGHT: , E_NIGHT: , OTHER: }
+
+  - id: 5007
+    name: George
+    assign_shift: {1: , 2: , 3: , 4: , 5: , 6: , 7: }
+    preferred_shift: []
+    max_rest_days: 2
+    max_assign_shift: {}
+    weight_shift: {MORNING: , AFTERNOON: , NIGHT: , E_NIGHT: , OTHER: }
